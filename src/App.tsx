@@ -1,16 +1,8 @@
 import {useCallback, useEffect, useRef, useState} from 'react';
 import {CallNowSection} from './components/CallNowSection';
-import {
-  ContactConfirmationModal,
-  type ContactChannel,
-} from './components/ContactConfirmationModal';
 import {RejectionScreen} from './components/RejectionScreen';
 import {StickyActionBar} from './components/StickyActionBar';
-import {
-  BROCHURE_SLIDES,
-  getWhatsAppUrl,
-  PROPERTY_CONFIG,
-} from './config/property';
+import {BROCHURE_SLIDES, PROPERTY_CONFIG} from './config/property';
 import {useActiveTimers} from './hooks/useActiveTimers';
 
 function isListingRejected(): boolean {
@@ -24,7 +16,6 @@ function isListingRejected(): boolean {
 function BrochureContent() {
   const headerRef = useRef<HTMLElement | null>(null);
   const chargesSlideRef = useRef<HTMLImageElement | null>(null);
-  const [activeChannel, setActiveChannel] = useState<ContactChannel | null>(null);
   const [failedImages, setFailedImages] = useState<Record<string, boolean>>({});
 
   const {showViewCharges, showWhatsApp, showCallNow} = useActiveTimers(true);
@@ -44,21 +35,6 @@ function BrochureContent() {
     });
   }, []);
 
-  const handleConfirmContact = useCallback((channel: ContactChannel) => {
-    setActiveChannel(null);
-    if (channel === 'whatsapp') {
-      window.location.href = getWhatsAppUrl();
-    }
-  }, []);
-
-  const handleCloseModal = useCallback(() => {
-    setActiveChannel(null);
-  }, []);
-
-  const handleRejectClick = useCallback(() => {
-    setActiveChannel(null);
-  }, []);
-
   return (
     <div className="min-h-dvh w-full overflow-x-clip bg-white">
       <StickyActionBar
@@ -66,7 +42,6 @@ function BrochureContent() {
         showViewCharges={showViewCharges}
         showWhatsApp={showWhatsApp}
         onViewCharges={handleViewCharges}
-        onWhatsAppClick={() => setActiveChannel('whatsapp')}
       />
 
       <main className="flex w-full flex-col gap-[5px] bg-white">
@@ -122,13 +97,6 @@ function BrochureContent() {
       </main>
 
       <CallNowSection visible={showCallNow} />
-
-      <ContactConfirmationModal
-        channel={activeChannel}
-        onClose={handleCloseModal}
-        onConfirm={handleConfirmContact}
-        onReject={handleRejectClick}
-      />
     </div>
   );
 }

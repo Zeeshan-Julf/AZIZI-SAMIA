@@ -1,16 +1,16 @@
 import {Images} from 'lucide-react';
 import {forwardRef} from 'react';
+import {getWhatsAppUrl} from '../config/property';
 
 interface StickyActionBarProps {
   showViewCharges: boolean;
   showWhatsApp: boolean;
   onViewCharges: () => void;
-  onWhatsAppClick: () => void;
 }
 
 export const StickyActionBar = forwardRef<HTMLElement, StickyActionBarProps>(
   function StickyActionBar(
-    {showViewCharges, showWhatsApp, onViewCharges, onWhatsAppClick},
+    {showViewCharges, showWhatsApp, onViewCharges},
     ref,
   ) {
     if (!showViewCharges) {
@@ -29,20 +29,19 @@ export const StickyActionBar = forwardRef<HTMLElement, StickyActionBarProps>(
             columnGap: showWhatsApp ? '8px' : '0px',
           }}
         >
-          {/* Left slot: WhatsApp Now — slides in from left at 14.5s, strictly no icon */}
+          {/* Left slot: WhatsApp Now — slides in from left at 14.5s, direct link, strictly no icon */}
           <div className="min-w-0 overflow-hidden">
             {showWhatsApp && (
-              <button
-                type="button"
-                onClick={onWhatsAppClick}
+              <a
+                href={getWhatsAppUrl()}
                 className="animate-slide-in-left flex h-[46px] w-full cursor-pointer items-center justify-center rounded-lg bg-[#071e3d] px-3 text-[15px] font-semibold tracking-[0.01em] text-white transition-colors duration-150 hover:bg-[#05162d] active:scale-[0.99] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#071e3d] whitespace-nowrap sm:h-[48px] sm:text-base"
               >
                 WhatsApp Now
-              </button>
+              </a>
             )}
           </div>
 
-          {/* Right slot: View Charges — slides in from right at 7.5s, smoothly halves at 14.5s */}
+          {/* Right slot: View Photos — slides in from right at 7.5s, smoothly halves at 14.5s */}
           <div className="min-w-0">
             <button
               type="button"

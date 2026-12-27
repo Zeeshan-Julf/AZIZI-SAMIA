@@ -18,8 +18,8 @@ export const PROPERTY_CONFIG = {
   agencyName: 'Shelters Star Real Estate LLC',
   /** Digits only including country code, e.g. "971508385779" */
   whatsappNumber: '971508385779',
-  /** E.164 phone number for tel: link, e.g. "+971556401662" */
-  callNumber: '+971556401662',
+  /** E.164 phone number for tel: link, e.g. "+971508385779" */
+  callNumber: '+971508385779',
   /** Unique sessionStorage key scoped to this specific property listing */
   rejectionStorageKey: 'shelters_star_samia_al_furjan_shop_rejected',
   /** Active visible reveal timings (in milliseconds from initial arrival) */
@@ -126,8 +126,8 @@ export const BROCHURE_SLIDES: BrochureSlide[] = [
   },
   {
     id: 'samia-12',
-    src: '/assets/aistudio/SAMIA_12_86815ca2.webp',
-    alt: 'Samia Retail Shop — Have a Serious Offer? Feel Free to Contact Us',
+    src: '/assets/aistudio/SAMIA_12_updated_c2d7996e.webp',
+    alt: 'Samia Retail Shop — Need More Investment Clarity? Feel Free to Contact Us',
     width: 1536,
     height: 1024,
   },

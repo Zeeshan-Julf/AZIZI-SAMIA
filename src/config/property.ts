@@ -105,8 +105,8 @@ export const BROCHURE_SLIDES: BrochureSlide[] = [
   },
   {
     id: 'samia-09',
-    src: '/assets/aistudio/SAMIA_09_7231f451.webp',
-    alt: 'Samia Ground Floor Shop 07 — Floor Plan and Dimensions (904 sq. ft.)',
+    src: '/assets/aistudio/SAMIA_09_updated_65cdd849.webp',
+    alt: 'Samia Ground Floor Shop — Floor Plan and Dimensions (904 sq. ft.)',
     width: 1536,
     height: 1024,
   },
